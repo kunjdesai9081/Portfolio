@@ -2,8 +2,8 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kunj Desai | Premium Engineering & QA Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Kunj Desai | QA Engineering, Web Architecture & AI Automation</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
         .heading-font { font-family: 'Space Grotesk', sans-serif; }
         .gradient-mesh {
             background-color: #020617;
@@ -29,113 +33,122 @@
         .tab-content.active { display: grid; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         
         /* Custom Premium Scrollbar */
-        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #020617; }
         ::-webkit-scrollbar-thumb { background: #1e293b; border: 2px solid #020617; border-radius: 8px; }
         ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
 
         /* Scroll Reveal Animation Classes */
-        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
         .reveal.active { opacity: 1; transform: translateY(0px); }
 
         /* Glow effects */
-        .glow-card:hover { box-shadow: 0 0 30px -5px rgba(59, 130, 246, 0.2); border-color: rgba(59, 130, 246, 0.4); }
+        .glow-card:hover { box-shadow: 0 0 30px -5px rgba(59, 130, 246, 0.25); border-color: rgba(59, 130, 246, 0.45); }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased overflow-x-hidden">
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-500/30 selection:text-blue-200">
 
-    <div class="fixed inset-0 pointer-events-none z-0 opacity-40">
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:3.5rem_3.5rem]"></div>
-        <div class="absolute top-[20%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-blue-500/10 blur-[150px]"></div>
-        <div class="absolute bottom-[10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-indigo-500/10 blur-[150px]"></div>
+    <!-- Ambient Background Grid -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-40 overflow-hidden">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:2.5rem_2.5rem] sm:bg-[size:3.5rem_3.5rem]"></div>
+        <div class="absolute top-[15%] right-[-15%] w-[60vw] sm:w-[40vw] h-[60vw] sm:h-[40vw] rounded-full bg-blue-500/10 blur-[120px] sm:blur-[150px]"></div>
+        <div class="absolute bottom-[10%] left-[-15%] w-[60vw] sm:w-[40vw] h-[60vw] sm:h-[40vw] rounded-full bg-indigo-500/10 blur-[120px] sm:blur-[150px]"></div>
     </div>
 
-    <nav class="fixed top-4 left-4 right-4 bg-slate-950/70 backdrop-blur-xl border border-slate-800/60 rounded-2xl z-50 shadow-2xl transition-all max-w-6xl mx-auto">
-        <div class="px-6 md:px-8">
-            <div class="flex items-center justify-between h-16">
+    <!-- Responsive Navbar -->
+    <nav class="fixed top-3 sm:top-4 left-3 right-3 sm:left-4 sm:right-4 bg-slate-950/80 backdrop-blur-xl border border-slate-800/70 rounded-2xl z-50 shadow-2xl transition-all max-w-6xl mx-auto">
+        <div class="px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-14 sm:h-16">
                 <div class="flex-shrink-0">
-                    <a href="#home" class="heading-font text-xl font-bold tracking-tight bg-gradient-to-r from-blue-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">KUNJ DESAI</a>
+                    <a href="#home" class="heading-font text-lg sm:text-xl font-bold tracking-tight bg-gradient-to-r from-blue-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">KUNJ DESAI</a>
                 </div>
-                <div class="hidden md:flex space-x-8 font-medium text-xs tracking-wider uppercase">
+                <div class="hidden lg:flex items-center space-x-6 xl:space-x-8 font-medium text-xs tracking-wider uppercase">
                     <a href="#home" class="text-slate-400 hover:text-white transition-colors">Home</a>
                     <a href="#about" class="text-slate-400 hover:text-white transition-colors">About</a>
+                    <a href="#ai-automation" class="text-cyan-400 hover:text-cyan-300 transition-colors flex items-center"><i class="fa-solid fa-robot mr-1.5 text-[11px]"></i>AI Automation</a>
                     <a href="#skills" class="text-slate-400 hover:text-white transition-colors">Skills</a>
                     <a href="#experience" class="text-slate-400 hover:text-white transition-colors">Experience</a>
                     <a href="#projects" class="text-slate-400 hover:text-white transition-colors">Projects</a>
                     <a href="#qa-lab" class="text-blue-400 hover:text-blue-300 transition-colors flex items-center"><span class="w-1.5 h-1.5 rounded-full bg-blue-400 animate-ping mr-1.5"></span>QA Lab</a>
                     <a href="#contact" class="text-slate-400 hover:text-white transition-colors">Contact</a>
                 </div>
-                <div class="md:hidden">
-                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="text-slate-400 hover:text-white focus:outline-none text-xl"><i class="fa-solid fa-bars-staggered"></i></button>
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="text-slate-300 hover:text-white focus:outline-none p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-slate-900/80 transition-colors text-lg">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars-staggered"></i>
+                    </button>
                 </div>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 border border-slate-800 rounded-xl mt-2 mx-2 p-4 space-y-3 shadow-2xl backdrop-blur-xl">
-            <a href="#home" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Home</a>
-            <a href="#about" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">About</a>
-            <a href="#skills" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Skills</a>
-            <a href="#experience" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Experience</a>
-            <a href="#projects" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Projects</a>
-            <a href="#qa-lab" class="mobile-link block text-blue-400 hover:text-blue-300 py-1 text-sm font-bold">QA Lab</a>
-            <a href="#contact" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Contact</a>
+        <!-- Mobile / Tablet Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-950/95 border-t border-slate-800/80 rounded-b-2xl px-4 py-4 space-y-1.5 shadow-2xl backdrop-blur-xl">
+            <a href="#home" class="mobile-link block text-slate-300 hover:text-blue-400 hover:bg-slate-900/60 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">Home</a>
+            <a href="#about" class="mobile-link block text-slate-300 hover:text-blue-400 hover:bg-slate-900/60 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">About</a>
+            <a href="#ai-automation" class="mobile-link block text-cyan-400 hover:text-cyan-300 hover:bg-slate-900/60 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors"><i class="fa-solid fa-robot mr-2"></i>AI Automation</a>
+            <a href="#skills" class="mobile-link block text-slate-300 hover:text-blue-400 hover:bg-slate-900/60 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">Skills</a>
+            <a href="#experience" class="mobile-link block text-slate-300 hover:text-blue-400 hover:bg-slate-900/60 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">Experience</a>
+            <a href="#projects" class="mobile-link block text-slate-300 hover:text-blue-400 hover:bg-slate-900/60 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">Projects</a>
+            <a href="#qa-lab" class="mobile-link block text-blue-400 hover:text-blue-300 hover:bg-slate-900/60 px-3 py-2.5 rounded-xl text-sm font-bold transition-colors">QA Lab</a>
+            <a href="#contact" class="mobile-link block text-slate-300 hover:text-blue-400 hover:bg-slate-900/60 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors">Contact</a>
         </div>
     </nav>
 
-    <section id="home" class="gradient-mesh min-h-screen flex items-center pt-28 relative z-10">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 grid lg:grid-cols-12 gap-12 items-center">
+    <!-- Hero Section -->
+    <section id="home" class="gradient-mesh min-h-screen flex items-center pt-24 sm:pt-28 pb-12 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
-            <div class="lg:col-span-6 space-y-6 text-center lg:text-left animate__animated animate__fadeInLeft">
-                <div class="inline-flex items-center space-x-2 bg-gradient-to-r from-blue-500/10 to-indigo-500/10 border border-blue-500/20 px-4 py-1.5 rounded-full text-blue-400 text-xs font-semibold uppercase tracking-wider">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    <span>System Architecture Secure</span>
+            <div class="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left min-w-0 animate__animated animate__fadeInLeft">
+                <div class="inline-flex items-center space-x-2 bg-gradient-to-r from-blue-500/10 to-cyan-500/10 border border-blue-500/20 px-3.5 py-1.5 rounded-full text-blue-400 text-[11px] sm:text-xs font-semibold uppercase tracking-wider">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
+                    <span>QA • Web Architecture • AI Automation</span>
                 </div>
-                <h1 class="heading-font text-5xl sm:text-6xl font-black tracking-tight leading-none text-white">
-                    Quality Driven.<br><span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">Code Defended.</span>
+                <h1 class="heading-font text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-white">
+                    Quality Driven.<br><span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-cyan-400 bg-clip-text text-transparent">AI Automated.</span>
                 </h1>
-                <p class="text-base text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                    I am <strong class="text-slate-200">Kunj Desai</strong>, a Computer Engineer specializing in end-to-end SDLC/STLC defense pipelines, manual exploratory systems verification, and robust backend engineering stacks.
+                <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    I am <strong class="text-slate-200">Kunj Desai</strong>, a Computer Engineer specializing in end-to-end SDLC/STLC defense pipelines, <strong class="text-cyan-300 font-semibold">AI-powered test & workflow automation</strong>, and robust full-stack backend systems.
                 </p>
-                <div class="flex flex-wrap gap-4 justify-center lg:justify-start pt-2">
-                    <a href="#qa-lab" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3 rounded-xl font-bold shadow-xl shadow-blue-900/30 transition-all transform hover:-translate-y-1 text-sm">
-                        Enter Interactive QA Lab <i class="fa-solid fa-flask-vial ml-2"></i>
+                <div class="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start pt-2">
+                    <a href="#ai-automation" class="w-full sm:w-auto text-center bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3.5 rounded-xl font-bold shadow-xl shadow-blue-900/30 transition-all transform hover:-translate-y-0.5 text-sm">
+                        Explore AI Automation <i class="fa-solid fa-wand-magic-sparkles ml-2"></i>
                     </a>
-                    <a href="#projects" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800/80 px-6 py-3 rounded-xl font-bold transition-all text-sm">
-                        View Projects
+                    <a href="#qa-lab" class="w-full sm:w-auto text-center bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 px-6 py-3.5 rounded-xl font-bold transition-all text-sm">
+                        Interactive QA Lab <i class="fa-solid fa-flask-vial ml-2 text-blue-400"></i>
                     </a>
                 </div>
-                <div class="flex justify-center lg:justify-start space-x-6 pt-6 text-xl text-slate-500">
-                    <a href="mailto:kunjd41@gmail.com" class="hover:text-blue-400 transition-colors" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-                    <a href="https://linkedin.com/in/KunjDesai" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                    <span class="text-xs font-mono self-center text-slate-500 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full"><i class="fa-solid fa-terminal mr-2 text-blue-500"></i> Valsad, GJ, IN</span>
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 pt-4 text-lg sm:text-xl text-slate-500">
+                    <a href="mailto:kunjd41@gmail.com" class="hover:text-blue-400 transition-colors p-1" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://linkedin.com/in/KunjDesai" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors p-1" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                    <span class="text-[11px] sm:text-xs font-mono text-slate-400 bg-slate-900/90 border border-slate-800 px-3 py-1.5 rounded-full"><i class="fa-solid fa-terminal mr-1.5 text-blue-500"></i>Valsad, GJ, IN</span>
                 </div>
             </div>
 
-            <div class="lg:col-span-6 animate__animated animate__fadeInRight">
-                <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl shadow-2xl backdrop-blur-md overflow-hidden">
-                    <div class="bg-slate-950/80 px-4 py-3 border-b border-slate-800/80 flex items-center justify-between">
-                        <div class="flex space-x-2">
+            <!-- Responsive Interactive Terminal -->
+            <div class="lg:col-span-6 min-w-0 animate__animated animate__fadeInRight">
+                <div class="bg-slate-900/85 border border-slate-800/80 rounded-2xl shadow-2xl backdrop-blur-md overflow-hidden">
+                    <div class="bg-slate-950/90 px-4 py-3 border-b border-slate-800/80 flex items-center justify-between gap-2">
+                        <div class="flex space-x-2 flex-shrink-0">
                             <div class="w-3 h-3 rounded-full bg-rose-500"></div>
                             <div class="w-3 h-3 rounded-full bg-amber-500"></div>
                             <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
                         </div>
-                        <span class="text-xs font-mono text-slate-500">bash — kunj@portfolio:~</span>
-                        <span class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-mono">v2.6.5</span>
+                        <span class="text-[11px] sm:text-xs font-mono text-slate-500 truncate">bash — kunj@portfolio:~</span>
+                        <span class="text-[10px] bg-slate-800 text-cyan-400 px-2 py-0.5 rounded font-mono flex-shrink-0">AI-v3.0</span>
                     </div>
-                    <div class="p-6 font-mono text-xs md:text-sm space-y-4 min-h-[280px] text-slate-300">
+                    <div class="p-4 sm:p-6 font-mono text-xs sm:text-sm space-y-3.5 min-h-[260px] text-slate-300">
                         <div>
-                            <p class="text-slate-500"># Run terminal diagnostics package info</p>
-                            <p class="text-emerald-400"><span class="text-indigo-400">guest@kunj_portfolio:~$</span> profile --fetch</p>
+                            <p class="text-slate-500 text-[11px] sm:text-xs"># Run terminal diagnostics package info</p>
+                            <p class="text-emerald-400 break-all"><span class="text-indigo-400">guest@kunj:~$</span> profile --fetch --ai</p>
                         </div>
-                        <div class="space-y-1 bg-slate-950/40 p-3 rounded-lg border border-slate-800/50">
+                        <div class="space-y-1.5 bg-slate-950/50 p-3 rounded-xl border border-slate-800/60 text-[11px] sm:text-xs break-words">
                             <p><span class="text-blue-400">ENGINEER:</span> Kunj Desai</p>
-                            <p><span class="text-blue-400">CORE WORK:</span> QA Engineering / Web Microservices / IoT</p>
-                            <p><span class="text-blue-400">LOCATION:</span> Valsad, Gujarat, India</p>
+                            <p><span class="text-blue-400">CORE WORK:</span> QA Engineering / AI Automation / Web & IoT</p>
+                            <p><span class="text-blue-400">AI STACK:</span> Agentic QA, LLM Test Gen, Self-Healing Pipelines</p>
                             <p><span class="text-blue-400">CERT:</span> NSDC Certified Software Tester (ID: CAN_19703506)</p>
                         </div>
-                        <div id="terminal-output" class="text-slate-400 whitespace-pre-line text-xs font-semibold bg-slate-950/20 p-2 rounded">Type 'help', 'skills', 'cert', or 'clear' below to query data parameters.</div>
-                        <div class="flex items-center pt-2 border-t border-slate-800/50">
-                            <span class="text-indigo-400 mr-2">guest@kunj_portfolio:~$</span>
-                            <input type="text" id="terminal-input" class="bg-transparent text-emerald-400 focus:outline-none flex-1 font-mono text-xs md:text-sm" placeholder="Type command and press Enter..." autocomplete="off">
+                        <div id="terminal-output" class="text-slate-300 whitespace-pre-wrap break-words text-[11px] sm:text-xs font-medium bg-slate-950/30 p-2.5 rounded-lg border border-slate-800/40 max-h-32 overflow-y-auto">Type 'help', 'ai', 'skills', 'cert', or 'clear' below to query parameters.</div>
+                        <div class="flex items-center pt-2 border-t border-slate-800/60 min-w-0">
+                            <span class="text-indigo-400 mr-2 text-xs flex-shrink-0">guest@kunj:~$</span>
+                            <input type="text" id="terminal-input" class="bg-transparent text-emerald-400 focus:outline-none flex-1 min-w-0 font-mono text-xs sm:text-sm" placeholder="Type 'ai' or 'help'..." autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -144,89 +157,198 @@
         </div>
     </section>
 
-    <section id="about" class="py-24 relative z-10 reveal">
+    <!-- About Section -->
+    <section id="about" class="py-16 sm:py-24 relative z-10 reveal">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-12">
-                <h2 class="heading-font text-3xl font-extrabold text-white tracking-tight">About Me</h2>
+            <div class="text-center max-w-xl mx-auto mb-10 sm:mb-12">
+                <h2 class="heading-font text-2xl sm:text-3xl font-extrabold text-white tracking-tight">About Me</h2>
                 <span class="inline-block w-12 h-1 bg-blue-500 mt-3 rounded"></span>
             </div>
-            <div class="bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 md:p-10 text-slate-300 leading-relaxed space-y-4">
-                <p>
-                    As a Computer Engineer and NSDC-certified Software Tester, I bridge the gap between resilient backend development and adversarial quality assurance. My focus lies in catching edge-case vulnerabilities early in the SDLC before they reach production.
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 text-slate-300 leading-relaxed space-y-4">
+                <p class="text-sm sm:text-base">
+                    As a Computer Engineer and NSDC-certified Software Tester, I bridge the gap between resilient backend development, adversarial quality assurance, and intelligent <strong class="text-cyan-400 font-semibold">AI Automation</strong>. My focus lies in eliminating repetitive bottlenecks and catching edge-case vulnerabilities early in the SDLC.
                 </p>
-                <p class="text-slate-400 text-sm">
-                    Whether architecting full-stack PHP/Laravel web applications, validating IoT sensor arrays, or executing structured STLC regression suites in JIRA and ClickUp, I approach every system with an attacker's curiosity and an engineer's discipline.
+                <p class="text-slate-400 text-xs sm:text-sm">
+                    Whether building autonomous LLM-assisted test generation pipelines, architecting full-stack PHP/Laravel applications, validating IoT sensor arrays, or managing STLC regression suites in JIRA and ClickUp, I combine an attacker's curiosity with modern AI-driven engineering.
                 </p>
             </div>
         </div>
     </section>
 
-    <section id="qa-lab" class="py-24 bg-slate-900/30 border-y border-slate-800/80 relative z-10 reveal">
+    <!-- NEW: AI Automation & Agentic QA Section -->
+    <section id="ai-automation" class="py-16 sm:py-24 bg-slate-900/35 border-y border-slate-800/80 relative z-10 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+                <div class="inline-flex items-center space-x-2 bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded-full text-cyan-400 text-[11px] font-mono uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Next-Gen Engineering Workflows</span>
+                </div>
+                <h2 class="heading-font text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">AI Automation & Intelligent QA</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-3">Accelerating software delivery and defect detection with LLM agents, automated API workflows, and self-healing verification pipelines.</p>
+                <span class="inline-block w-12 h-1 bg-gradient-to-r from-cyan-400 to-blue-500 mt-4 rounded"></span>
+            </div>
+
+            <!-- 3 AI Capability Pillars -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-12">
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl glow-card transition-all">
+                    <div class="w-11 h-11 bg-cyan-500/10 text-cyan-400 rounded-xl flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-2">LLM Test Case Generation</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Prompt-engineered pipelines that convert PRDs, user stories, and API schemas into structured positive, negative, and boundary test suites automatically.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl glow-card transition-all">
+                    <div class="w-11 h-11 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-2">Workflow & CI/CD Orchestration</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Automated webhook triggers connecting Git commits, n8n/Python agents, and JIRA/ClickUp bug triage to classify stack traces and assign owners in real time.
+                    </p>
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl glow-card transition-all sm:col-span-2 lg:col-span-1">
+                    <div class="w-11 h-11 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center text-lg mb-4">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-white mb-2">Self-Healing UI & API Checks</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        Semantic DOM fallback locators and automated schema drift monitors that prevent brittle regression failures during rapid frontend and microservice deployments.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive AI Test Case Generator Simulator -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4 mb-6">
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base text-white flex items-center">
+                            <i class="fa-solid fa-brain text-cyan-400 mr-2"></i>AI Test Suite Synthesizer (Live Simulator)
+                        </h3>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">Select a feature module to auto-generate AI-assisted edge cases & automation assertions.</p>
+                    </div>
+                    <span class="self-start sm:self-auto text-[10px] font-mono px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">Agent Ready</span>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-4 space-y-4">
+                        <div>
+                            <label for="ai-module-select" class="block text-[11px] font-mono text-slate-400 mb-1.5">Target Feature / Endpoint</label>
+                            <select id="ai-module-select" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white font-mono focus:outline-none focus:border-cyan-500">
+                                <option value="auth">POST /api/v1/auth/login (JWT Auth)</option>
+                                <option value="checkout">POST /api/v1/checkout (Payment Flow)</option>
+                                <option value="iot">MQTT /sensors/telemetry (IoT Stream)</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="generateAiTestSuite()" class="w-full bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold text-xs py-3 rounded-xl uppercase tracking-wider transition-all shadow-lg">
+                            <i class="fa-solid fa-bolt mr-1.5"></i>Generate AI Test Matrix
+                        </button>
+                    </div>
+
+                    <div class="lg:col-span-8 bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-5 font-mono text-[11px] sm:text-xs text-slate-300 space-y-2 overflow-x-auto">
+                        <div class="flex items-center justify-between text-slate-500 border-b border-slate-800/80 pb-2 mb-2">
+                            <span>ai_test_matrix.json</span>
+                            <span id="ai-gen-time" class="text-[10px] text-cyan-400">Model: QA-Agent-v2</span>
+                        </div>
+                        <pre id="ai-output-code" class="whitespace-pre-wrap break-words text-slate-300 leading-relaxed">{
+  "status": "idle",
+  "instruction": "Click 'Generate AI Test Matrix' to synthesize automated functional, security, and boundary test vectors."
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive QA Lab Section -->
+    <section id="qa-lab" class="py-16 sm:py-24 relative z-10 reveal">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-16">
-                <h2 class="heading-font text-3xl font-extrabold text-white tracking-tight">Interactive QA Laboratory</h2>
-                <p class="text-xs text-slate-500 mt-2">Test my verification intelligence: I deployed an intentionally "buggy" checkout algorithm form script below. Try negative quantities, zero values, or injection strings to isolate vulnerabilities!</p>
+            <div class="text-center max-w-xl mx-auto mb-12 sm:mb-16">
+                <h2 class="heading-font text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Interactive QA Laboratory</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2">Test my verification intelligence: I deployed an intentionally "buggy" checkout algorithm script below. Try negative quantities, zero values, or injection strings to isolate vulnerabilities!</p>
                 <span class="inline-block w-12 h-1 bg-blue-500 mt-3 rounded"></span>
             </div>
 
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 grid md:grid-cols-12 gap-8 shadow-2xl">
-                <div class="md:col-span-5 space-y-4">
-                    <h3 class="font-bold text-sm text-slate-300 uppercase tracking-wider"><i class="fa-solid fa-sliders text-blue-500 mr-2"></i>Testing Parameters</h3>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-8 grid lg:grid-cols-12 gap-6 sm:gap-8 shadow-2xl">
+                <div class="lg:col-span-5 space-y-4">
+                    <h3 class="font-bold text-xs sm:text-sm text-slate-300 uppercase tracking-wider"><i class="fa-solid fa-sliders text-blue-500 mr-2"></i>Testing Parameters</h3>
                     <div>
-                        <label for="qa-coupon" class="block text-[11px] font-mono text-slate-500 mb-1">Coupon Test Case Entry</label>
-                        <input type="text" id="qa-coupon" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-blue-500" placeholder="e.g. DISCOUNT50 or ' OR 1=1--">
+                        <label for="qa-coupon" class="block text-[11px] font-mono text-slate-400 mb-1.5">Coupon Test Case Entry</label>
+                        <input type="text" id="qa-coupon" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-mono focus:outline-none focus:border-blue-500" placeholder="e.g. DISCOUNT50 or ' OR 1=1--">
                     </div>
                     <div>
-                        <label for="qa-qty" class="block text-[11px] font-mono text-slate-500 mb-1">Quantity Request Payload</label>
-                        <input type="number" id="qa-qty" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-blue-500" value="1">
+                        <label for="qa-qty" class="block text-[11px] font-mono text-slate-400 mb-1.5">Quantity Request Payload</label>
+                        <input type="number" id="qa-qty" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white font-mono focus:outline-none focus:border-blue-500" value="1">
                     </div>
-                    <button type="button" onclick="runSandboxTest()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-2.5 rounded-xl uppercase tracking-wider transition-all shadow-lg">Execute Transaction Test</button>
+                    <button type="button" onclick="runSandboxTest()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-3 rounded-xl uppercase tracking-wider transition-all shadow-lg">Execute Transaction Test</button>
                 </div>
                 
-                <div class="md:col-span-7 bg-slate-950 rounded-2xl border border-slate-800 p-5 flex flex-col justify-between">
+                <div class="lg:col-span-7 bg-slate-950 rounded-2xl border border-slate-800 p-4 sm:p-5 flex flex-col justify-between min-w-0">
                     <div>
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
-                            <span class="text-xs font-mono text-slate-400 font-bold"><i class="fa-solid fa-bug text-rose-500 mr-2"></i>STLC Sandbox Output Stream</span>
-                            <span id="qa-status-badge" class="text-[10px] px-2 py-0.5 bg-slate-900 rounded border border-slate-800 font-mono text-slate-500">Status: Listening</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3 mb-3">
+                            <span class="text-xs font-mono text-slate-300 font-bold"><i class="fa-solid fa-bug text-rose-500 mr-2"></i>STLC Sandbox Output Stream</span>
+                            <span id="qa-status-badge" class="text-[10px] px-2 py-0.5 bg-slate-900 rounded border border-slate-800 font-mono text-slate-400">Status: Listening</span>
                         </div>
-                        <div id="qa-log-box" class="font-mono text-xs space-y-1.5 text-slate-400 overflow-y-auto max-h-[160px]">
+                        <div id="qa-log-box" class="font-mono text-[11px] sm:text-xs space-y-1.5 text-slate-400 overflow-y-auto max-h-[170px] break-words">
                             <p class="text-slate-600">> Initialize environment registers...</p>
                             <p class="text-slate-600">> Awaiting standard test case execution deployment metrics.</p>
                         </div>
                     </div>
-                    <div id="qa-bug-alert" class="hidden mt-4 p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs rounded-xl flex items-center space-x-2">
-                        <i class="fa-solid fa-triangle-exclamation animate-bounce"></i>
-                        <span id="qa-bug-text"><strong>Vulnerability Caught!</strong> Unhandled edge-case payload detected!</span>
+                    <div id="qa-bug-alert" class="hidden mt-4 p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs rounded-xl flex items-start sm:items-center space-x-2.5">
+                        <i class="fa-solid fa-triangle-exclamation animate-bounce mt-0.5 sm:mt-0 flex-shrink-0"></i>
+                        <span id="qa-bug-text" class="break-words"><strong>Vulnerability Caught!</strong> Unhandled edge-case payload detected!</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="skills" class="py-24 relative z-10 reveal">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-16">
-                <h2 class="heading-font text-3xl font-extrabold text-white tracking-tight">Technical Mastery</h2>
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 sm:py-24 bg-slate-900/30 border-y border-slate-800/80 relative z-10 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12 sm:mb-16">
+                <h2 class="heading-font text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Technical Mastery</h2>
                 <span class="inline-block w-12 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 mt-3 rounded"></span>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-slate-900/40 border border-slate-800/80 p-6 rounded-2xl glow-card transition-all duration-300 group">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- QA Card -->
+                <div class="bg-slate-900/50 border border-slate-800/80 p-6 rounded-2xl glow-card transition-all duration-300 group">
                     <div class="w-10 h-10 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center text-lg mb-4 group-hover:bg-blue-600 group-hover:text-white transition-all"><i class="fa-solid fa-shield-virus"></i></div>
                     <h3 class="text-base font-bold text-white mb-4">Quality Assurance</h3>
                     <div class="space-y-3">
                         <div>
-                            <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>Manual Test Case Design</span><span>95%</span></div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>Manual & Boundary QA</span><span>95%</span></div>
                             <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden"><div class="bg-blue-500 h-full w-[95%]"></div></div>
                         </div>
                         <div>
-                            <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>Defect Tracking (JIRA/ClickUp)</span><span>90%</span></div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>JIRA / ClickUp STLC</span><span>90%</span></div>
                             <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden"><div class="bg-blue-500 h-full w-[90%]"></div></div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-slate-900/40 border border-slate-800/80 p-6 rounded-2xl glow-card transition-all duration-300 group">
+                <!-- AI Automation Card -->
+                <div class="bg-slate-900/50 border border-slate-800/80 p-6 rounded-2xl glow-card transition-all duration-300 group">
+                    <div class="w-10 h-10 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center text-lg mb-4 group-hover:bg-emerald-600 group-hover:text-white transition-all"><i class="fa-solid fa-robot"></i></div>
+                    <h3 class="text-base font-bold text-white mb-4">AI Automation</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>LLM Test & Prompt Ops</span><span>90%</span></div>
+                            <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full w-[90%]"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>Agentic Workflow Pipelines</span><span>88%</span></div>
+                            <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden"><div class="bg-emerald-500 h-full w-[88%]"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Architecture Card -->
+                <div class="bg-slate-900/50 border border-slate-800/80 p-6 rounded-2xl glow-card transition-all duration-300 group">
                     <div class="w-10 h-10 bg-indigo-500/10 text-indigo-400 rounded-xl flex items-center justify-center text-lg mb-4 group-hover:bg-indigo-600 group-hover:text-white transition-all"><i class="fa-solid fa-cubes"></i></div>
                     <h3 class="text-base font-bold text-white mb-4">Web Architecture</h3>
                     <div class="space-y-3">
@@ -235,22 +357,23 @@
                             <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden"><div class="bg-indigo-500 h-full w-[85%]"></div></div>
                         </div>
                         <div>
-                            <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>JS / Full-Stack Integration</span><span>80%</span></div>
-                            <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden"><div class="bg-indigo-500 h-full w-[80%]"></div></div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>JS / REST API Integration</span><span>82%</span></div>
+                            <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden"><div class="bg-indigo-500 h-full w-[82%]"></div></div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-slate-900/40 border border-slate-800/80 p-6 rounded-2xl glow-card transition-all duration-300 group">
+                <!-- IoT Card -->
+                <div class="bg-slate-900/50 border border-slate-800/80 p-6 rounded-2xl glow-card transition-all duration-300 group">
                     <div class="w-10 h-10 bg-cyan-500/10 text-cyan-400 rounded-xl flex items-center justify-center text-lg mb-4 group-hover:bg-cyan-600 group-hover:text-white transition-all"><i class="fa-solid fa-microchip"></i></div>
-                    <h3 class="text-base font-bold text-white mb-4">IoT & Embedded Fields</h3>
+                    <h3 class="text-base font-bold text-white mb-4">IoT & Embedded</h3>
                     <div class="space-y-3">
                         <div>
                             <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>Sensor Array Mapping</span><span>85%</span></div>
                             <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden"><div class="bg-cyan-500 h-full w-[85%]"></div></div>
                         </div>
                         <div>
-                            <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>Hardware Functional Verification</span><span>90%</span></div>
+                            <div class="flex justify-between text-xs font-semibold text-slate-400 mb-1"><span>Hardware Verification</span><span>90%</span></div>
                             <div class="w-full bg-slate-950 h-1.5 rounded-full overflow-hidden"><div class="bg-cyan-500 h-full w-[90%]"></div></div>
                         </div>
                     </div>
@@ -259,27 +382,28 @@
         </div>
     </section>
 
-    <section id="experience" class="py-24 relative z-10 reveal">
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 sm:py-24 relative z-10 reveal">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-20">
-                <h2 class="heading-font text-3xl font-extrabold text-white tracking-tight">Professional History</h2>
+            <div class="text-center max-w-xl mx-auto mb-12 sm:mb-20">
+                <h2 class="heading-font text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Professional History</h2>
                 <span class="inline-block w-12 h-1 bg-blue-500 mt-3 rounded"></span>
             </div>
 
-            <div class="relative border-l border-slate-800/80 ml-4 md:ml-32">
-                <div class="mb-14 relative pl-8 group">
-                    <div class="absolute w-3 h-3 bg-blue-500 rounded-full -left-[6px] top-2 ring-4 ring-slate-950 group-hover:scale-125 transition-transform"></div>
+            <div class="relative border-l border-slate-800/80 ml-3 sm:ml-4 md:ml-32">
+                <div class="mb-10 sm:mb-14 relative pl-6 sm:pl-8 group">
+                    <div class="absolute w-3 h-3 bg-blue-500 rounded-full -left-[6.5px] top-2 ring-4 ring-slate-950 group-hover:scale-125 transition-transform"></div>
                     <div class="absolute left-[-150px] top-1 hidden md:block text-right w-28">
                         <span class="text-xs font-mono font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md">2024 – Present</span>
                     </div>
-                    <div class="bg-slate-900/40 border border-slate-800/80 p-6 rounded-2xl glow-card transition-all">
-                        <span class="md:hidden inline-block text-xs font-mono font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md mb-2">2024 – Present</span>
-                        <h3 class="text-lg font-bold text-white">QA & Web Systems Engineer</h3>
-                        <p class="text-xs font-mono text-slate-400 mt-1">End-to-End SDLC/STLC Verification & Backend Engineering</p>
-                        <ul class="mt-4 space-y-2 text-sm text-slate-300 list-disc list-inside">
+                    <div class="bg-slate-900/40 border border-slate-800/80 p-5 sm:p-6 rounded-2xl glow-card transition-all">
+                        <span class="md:hidden inline-block text-[11px] font-mono font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2.5 py-0.5 rounded-md mb-2.5">2024 – Present</span>
+                        <h3 class="text-base sm:text-lg font-bold text-white">QA, AI Automation & Web Systems Engineer</h3>
+                        <p class="text-xs font-mono text-slate-400 mt-1">End-to-End SDLC/STLC Verification & Intelligent Automation</p>
+                        <ul class="mt-4 space-y-2 text-xs sm:text-sm text-slate-300 list-disc list-inside leading-relaxed">
                             <li>Designed and executed comprehensive functional, regression, and boundary test suites.</li>
-                            <li>Tracked, reproduced, and verified bug lifecycles across JIRA and ClickUp workflows.</li>
-                            <li>Built and hardened PHP/Laravel backend endpoints against invalid payload states.</li>
+                            <li>Built AI-assisted test generation and automated bug triage workflows integrated with JIRA and ClickUp.</li>
+                            <li>Architected and hardened PHP/Laravel backend endpoints against malformed and adversarial payloads.</li>
                         </ul>
                     </div>
                 </div>
@@ -287,40 +411,59 @@
         </div>
     </section>
 
-    <section id="projects" class="py-24 bg-slate-900/30 border-y border-slate-800/80 relative z-10 reveal">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-xl mx-auto mb-16">
-                <h2 class="heading-font text-3xl font-extrabold text-white tracking-tight">Featured Engineering</h2>
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 sm:py-24 bg-slate-900/30 border-y border-slate-800/80 relative z-10 reveal">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12 sm:mb-16">
+                <h2 class="heading-font text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Featured Engineering</h2>
                 <span class="inline-block w-12 h-1 bg-indigo-500 mt-3 rounded"></span>
             </div>
 
-            <div class="grid md:grid-cols-2 gap-8">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
                 <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl glow-card transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-mono text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded">Full-Stack & QA</span>
-                            <i class="fa-solid fa-server text-slate-500"></i>
+                            <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded">AI Automation</span>
+                            <i class="fa-solid fa-robot text-slate-500"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-2">Enterprise Web Microservices</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Architected modular PHP/Laravel web services with automated input sanitization, role-based access control, and full STLC test coverage.
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">Autonomous AI QA & Triage Agent</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Automated test matrix generator and log analyzer that parses API specs and stack traces to auto-draft reproducible JIRA tickets and edge-case assertions.
                         </p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
-                        <span class="bg-slate-950 px-2 py-1 rounded">PHP / Laravel</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded">MySQL</span>
-                        <span class="bg-slate-950 px-2 py-1 rounded">JIRA</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded">LLM Agents</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded">REST Webhooks</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded">JIRA API</span>
                     </div>
                 </div>
 
                 <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl glow-card transition-all flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded">IoT & Hardware QA</span>
+                            <span class="text-[11px] font-mono text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded">Full-Stack & QA</span>
+                            <i class="fa-solid fa-server text-slate-500"></i>
+                        </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">Enterprise Web Microservices</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                            Architected modular PHP/Laravel web services with strict input sanitization, role-based access control, and full STLC regression coverage.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
+                        <span class="bg-slate-950 px-2 py-1 rounded">PHP / Laravel</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded">MySQL</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded">ClickUp</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl glow-card transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded">IoT & Hardware QA</span>
                             <i class="fa-solid fa-microchip text-slate-500"></i>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-2">IoT Sensor Telemetry & Verification</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-2">IoT Sensor Telemetry & Verification</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
                             Mapped multi-sensor hardware arrays and engineered fault-tolerant verification routines to validate real-time telemetry integrity.
                         </p>
                     </div>
@@ -334,36 +477,46 @@
         </div>
     </section>
 
-    <section id="contact" class="py-24 relative z-10 reveal">
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-24 relative z-10 reveal">
         <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="heading-font text-3xl font-extrabold text-white tracking-tight">Initialize Connection</h2>
-            <p class="text-sm text-slate-400 mt-3 max-w-lg mx-auto">
-                Looking for a detail-obsessed QA Engineer or Backend Developer? Reach out directly via email or LinkedIn.
+            <h2 class="heading-font text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Initialize Connection</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-3 max-w-lg mx-auto leading-relaxed">
+                Looking for a detail-obsessed QA Engineer, AI Automation Builder, or Backend Developer? Reach out directly via email or LinkedIn.
             </p>
-            <div class="mt-8 flex flex-wrap justify-center gap-4">
-                <a href="mailto:kunjd41@gmail.com" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg transition-all">
-                    <i class="fa-solid fa-envelope mr-2"></i> kunjd41@gmail.com
+            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3 sm:gap-4">
+                <a href="mailto:kunjd41@gmail.com" class="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3.5 rounded-xl font-bold text-sm shadow-lg transition-all">
+                    <i class="fa-solid fa-envelope mr-2"></i>kunjd41@gmail.com
                 </a>
-                <a href="https://linkedin.com/in/KunjDesai" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 px-6 py-3 rounded-xl font-bold text-sm transition-all">
-                    <i class="fa-brands fa-linkedin mr-2 text-blue-400"></i> LinkedIn Profile
+                <a href="https://linkedin.com/in/KunjDesai" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 px-6 py-3.5 rounded-xl font-bold text-sm transition-all">
+                    <i class="fa-brands fa-linkedin mr-2 text-blue-400"></i>LinkedIn Profile
                 </a>
             </div>
         </div>
     </section>
 
-    <footer class="border-t border-slate-800/80 py-8 text-center text-xs font-mono text-slate-500 relative z-10">
-        <p>© 2026 Kunj Desai. Engineered & Verified.</p>
+    <footer class="border-t border-slate-800/80 py-8 px-4 text-center text-xs font-mono text-slate-500 relative z-10">
+        <p>© 2026 Kunj Desai. Engineered & AI-Verified.</p>
     </footer>
 
     <script>
         // 1. Mobile Navigation Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
         mobileMenuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+            mobileMenuIcon.className = isHidden ? 'fa-solid fa-bars-staggered' : 'fa-solid fa-xmark';
         });
+
         document.querySelectorAll('.mobile-link').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuIcon.className = 'fa-solid fa-bars-staggered';
+            });
         });
 
         // 2. Scroll Reveal Observer
@@ -373,15 +526,16 @@
                     entry.target.classList.add('active');
                 }
             });
-        }, { threshold: 0.12 });
+        }, { threshold: 0.08 });
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
         // 3. Interactive Hero Terminal
         const terminalInput = document.getElementById('terminal-input');
         const terminalOutput = document.getElementById('terminal-output');
         const commands = {
-            help: 'Available commands:\n• skills  - List core QA & dev stack\n• cert    - Display NSDC certification ID\n• contact - Show direct contact info\n• clear   - Reset terminal output',
-            skills: '[QA] Manual Testing, STLC, JIRA, ClickUp\n[DEV] PHP, Laravel, JavaScript, MySQL\n[IOT] Sensor Mapping & Hardware Verification',
+            help: 'Available commands:\n• ai      - View AI Automation & Agentic QA stack\n• skills  - List core QA, Web & IoT stack\n• cert    - Display NSDC certification ID\n• contact - Show direct contact info\n• clear   - Reset terminal output',
+            ai: '[AI AUTOMATION]\n• LLM-assisted Test Case & Edge-Vector Generation\n• Automated Webhook Bug Triage (JIRA / ClickUp)\n• Self-Healing UI Locators & API Drift Monitors',
+            skills: '[QA] Manual Testing, STLC, JIRA, ClickUp\n[AI] Prompt Ops, Agentic QA Pipelines, Automation\n[DEV] PHP, Laravel, JavaScript, MySQL\n[IOT] Sensor Mapping & Hardware Verification',
             cert: 'NSDC Certified Software Tester | Credential ID: CAN_19703506',
             contact: 'Email: kunjd41@gmail.com | LinkedIn: linkedin.com/in/KunjDesai | Valsad, GJ, IN'
         };
@@ -393,7 +547,7 @@
                 if (!cmd) return;
 
                 if (cmd === 'clear') {
-                    terminalOutput.textContent = "Type 'help', 'skills', 'cert', or 'clear' below to query data parameters.";
+                    terminalOutput.textContent = "Type 'help', 'ai', 'skills', 'cert', or 'clear' below to query parameters.";
                     return;
                 }
 
@@ -401,7 +555,50 @@
             }
         });
 
-        // 4. Interactive QA Sandbox
+        // 4. Interactive AI Test Suite Synthesizer
+        const aiMatrices = {
+            auth: {
+                endpoint: 'POST /api/v1/auth/login',
+                ai_generated_cases: [
+                    { id: 'TC-AI-01', type: 'Security', vector: "SQLi/NoSQLi payload in email field: {'$ne': null}", expected: '422 Unprocessable Entity' },
+                    { id: 'TC-AI-02', type: 'RateLimit', vector: '15 rapid failed logins within 10s window', expected: '429 Too Many Requests + Lockout' },
+                    { id: 'TC-AI-03', type: 'Token', vector: 'Expired/tampered JWT signature replay', expected: '401 Unauthorized' }
+                ],
+                automation_hook: 'Auto-synced to CI/CD & JIRA Regression Board'
+            },
+            checkout: {
+                endpoint: 'POST /api/v1/checkout',
+                ai_generated_cases: [
+                    { id: 'TC-AI-11', type: 'Boundary', vector: 'Negative item quantity (-5) with valid coupon', expected: '400 Bad Request (Reject < 1)' },
+                    { id: 'TC-AI-12', type: 'Idempotency', vector: 'Duplicate payment intent key submitted concurrently', expected: '200 OK (Single Charge Enforced)' },
+                    { id: 'TC-AI-13', type: 'Injection', vector: 'XSS payload in promo_code string', expected: 'Sanitized & Rejected' }
+                ],
+                automation_hook: 'Self-healing selector & API contract check active'
+            },
+            iot: {
+                endpoint: 'MQTT /sensors/telemetry',
+                ai_generated_cases: [
+                    { id: 'TC-AI-21', type: 'Anomaly', vector: 'Out-of-range temperature spike (999.9°C) or NaN packet', expected: 'Flagged & Quarantined' },
+                    { id: 'TC-AI-22', type: 'Resilience', vector: 'Broker disconnect & burst packet replay on reconnect', expected: 'Ordered Deduplication' },
+                    { id: 'TC-AI-23', type: 'Schema', vector: 'Missing device_id firmware header', expected: 'Drop Packet + Alert Log' }
+                ],
+                automation_hook: 'Telemetry drift monitor triggered'
+            }
+        };
+
+        function generateAiTestSuite() {
+            const selected = document.getElementById('ai-module-select').value;
+            const outputEl = document.getElementById('ai-output-code');
+            const timeEl = document.getElementById('ai-gen-time');
+
+            outputEl.textContent = '// Synthesizing adversarial & boundary test vectors via AI agent...';
+            setTimeout(() => {
+                outputEl.textContent = JSON.stringify(aiMatrices[selected], null, 2);
+                timeEl.textContent = `Generated in 0.24s • ${aiMatrices[selected].ai_generated_cases.length} cases`;
+            }, 220);
+        }
+
+        // 5. Interactive QA Sandbox
         function runSandboxTest() {
             const coupon = document.getElementById('qa-coupon').value.trim();
             const qtyRaw = document.getElementById('qa-qty').value;
