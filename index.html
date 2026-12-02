@@ -33,36 +33,61 @@
             background-image: 
                 linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            animation: gridDrift 28s linear infinite;
         }
-        .glass-panel {
-            background: rgba(15, 23, 42, 0.65);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(148, 163, 184, 0.12);
-        }
-        .glass-card {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.75) 0%, rgba(10, 15, 30, 0.85) 100%);
-            border: 1px solid rgba(148, 163, 184, 0.12);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-        .glass-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 14px 36px -10px rgba(14, 165, 233, 0.22);
+        @keyframes gridDrift {
+            0% { background-position: 0 0, 0 0; }
+            100% { background-position: 40px 40px, 40px 40px; }
         }
 
-        /* Keyframe Animations */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.68);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+
+        .glass-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.78) 0%, rgba(10, 15, 30, 0.9) 100%);
+            border: 1px solid rgba(148, 163, 184, 0.13);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.12), transparent 45%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .glass-card:hover::before {
+            opacity: 1;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 18px 40px -12px rgba(14, 165, 233, 0.25);
+        }
+
+        /* Whole-Page Keyframes */
         @keyframes heroSlideUp {
-            from { opacity: 0; transform: translateY(22px); }
+            from { opacity: 0; transform: translateY(26px); }
             to { opacity: 1; transform: translateY(0); }
         }
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
+            50% { transform: translateY(-8px); }
         }
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.45; transform: translate(-50%, 0) scale(1); }
-            50% { opacity: 0.8; transform: translate(-50%, 12px) scale(1.06); }
+        @keyframes orbDrift1 {
+            0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.55; }
+            50% { transform: translate(-45%, 24px) scale(1.08); opacity: 0.85; }
+        }
+        @keyframes orbDrift2 {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
+            50% { transform: translate(-25px, -30px) scale(1.1); opacity: 0.65; }
         }
         @keyframes gradientFlow {
             0% { background-position: 0% 50%; }
@@ -70,8 +95,26 @@
             100% { background-position: 0% 50%; }
         }
         @keyframes cardPopIn {
-            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            from { opacity: 0; transform: translateY(16px) scale(0.97); }
             to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes buttonShimmer {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            animation: buttonShimmer 3.5s ease-in-out infinite;
         }
 
         .hero-animate-1 { animation: heroSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -82,37 +125,36 @@
         .float-terminal {
             animation: heroSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both, floatSlow 6s ease-in-out 1s infinite;
         }
-        .ambient-glow {
-            animation: pulseGlow 8s ease-in-out infinite;
-        }
+        .ambient-orb-1 { animation: orbDrift1 9s ease-in-out infinite; }
+        .ambient-orb-2 { animation: orbDrift2 11s ease-in-out infinite; }
         .animated-gradient-text {
             background-size: 200% 200%;
-            animation: gradientFlow 5s ease infinite;
+            animation: gradientFlow 4.5s ease infinite;
         }
         .card-pop {
-            animation: cardPopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+            animation: cardPopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
-        /* Scroll Reveal (Safe progressive enhancement) */
+        /* Whole-Page Scroll Reveal */
         .reveal-item {
             opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(28px) scale(0.985);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
         }
         .reveal-item.is-visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: translateY(0) scale(1);
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .hero-animate-1, .hero-animate-2, .hero-animate-3, .hero-animate-4,
-            .float-terminal, .ambient-glow, .animated-gradient-text, .card-pop {
+            *, *::before, *::after {
                 animation: none !important;
+                transition: none !important;
             }
             .reveal-item {
                 opacity: 1 !important;
                 transform: none !important;
-                transition: none !important;
             }
         }
 
@@ -124,17 +166,19 @@
 </head>
 <body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-    <!-- Animated Ambient Glow -->
-    <div class="pointer-events-none fixed inset-0 z-0 bg-grid">
-        <div class="ambient-glow absolute -top-36 left-1/2 w-[90vw] max-w-4xl h-[420px] rounded-full bg-sky-500/15 blur-[130px]"></div>
-        <div class="absolute bottom-0 right-0 w-[55vw] max-w-xl h-[320px] rounded-full bg-indigo-500/10 blur-[130px]"></div>
+    <!-- Animated Full-Page Background -->
+    <div class="pointer-events-none fixed inset-0 z-0 bg-grid overflow-hidden">
+        <div class="ambient-orb-1 absolute -top-36 left-1/2 w-[90vw] max-w-4xl h-[420px] rounded-full bg-sky-500/15 blur-[130px]"></div>
+        <div class="ambient-orb-2 absolute top-[45%] -left-24 w-[60vw] max-w-xl h-[360px] rounded-full bg-cyan-500/10 blur-[130px]"></div>
+        <div class="ambient-orb-1 absolute bottom-0 right-0 w-[60vw] max-w-xl h-[340px] rounded-full bg-indigo-500/12 blur-[130px]"></div>
     </div>
 
-    <!-- Sticky Header -->
+    <!-- Sticky Header + Scroll Progress Indicator -->
     <header class="sticky top-0 z-50 border-b border-slate-800/70 bg-[#060913]/85 backdrop-blur-xl">
+        <div id="scroll-progress" class="h-[2px] w-0 bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-500 transition-[width] duration-150"></div>
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             <a href="#home" class="flex items-center gap-2.5 group">
-                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform">KD</span>
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center text-white font-mono font-bold text-sm shadow-lg shadow-sky-500/20 group-hover:rotate-6 group-hover:scale-105 transition-transform">KD</span>
                 <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white">Kunj Desai</span>
             </a>
 
@@ -151,7 +195,7 @@
             </nav>
 
             <div class="flex items-center gap-2.5">
-                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs px-4 py-2 rounded-lg transition-all hover:shadow-lg hover:shadow-sky-500/25">
+                <a href="#contact" class="btn-shimmer hidden sm:inline-flex items-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs px-4 py-2 rounded-lg transition-all hover:shadow-lg hover:shadow-sky-500/25">
                     Contact
                 </a>
                 <button id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" class="md:hidden w-10 h-10 rounded-lg border border-slate-800 bg-slate-900/70 text-slate-200 flex items-center justify-center hover:border-slate-700 transition-colors">
@@ -162,7 +206,7 @@
 
         <!-- Mobile Menu Drawer -->
         <div id="mobile-drawer" class="hidden md:hidden border-t border-slate-800/80 bg-[#080d1a] px-4 py-4 space-y-1">
-            <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition-colors">Experience</a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition-colors">Experience & Training</a>
             <a href="#ai-automation" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition-colors">AI Automation</a>
             <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition-colors">Skills</a>
             <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-800/60 transition-colors">Projects</a>
@@ -200,7 +244,7 @@
                         </p>
 
                         <div class="hero-animate-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
-                            <a href="#experience" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5">
+                            <a href="#experience" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl shadow-lg shadow-sky-500/20 transition-all hover:-translate-y-0.5">
                                 <i class="fa-solid fa-briefcase"></i> View Experience
                             </a>
                             <a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 font-semibold text-sm px-6 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
@@ -305,20 +349,20 @@
             </div>
         </section>
 
-        <!-- EXPERIENCE SECTION -->
+        <!-- EXPERIENCE & TRAINING PROGRAMS SECTION -->
         <section id="experience" class="py-16 sm:py-24 border-t border-slate-800/70 bg-slate-950/60">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="reveal-item max-w-2xl mb-10 sm:mb-14">
-                    <span class="text-xs font-mono uppercase tracking-wider text-sky-400">01 / Experience</span>
-                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Work History</h2>
+                    <span class="text-xs font-mono uppercase tracking-wider text-sky-400">01 / Experience & Training</span>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Work History & Programs</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-2">
-                        Focused on Quality Assurance and full-stack delivery, grounded in hands-on software development and cybersecurity internships.
+                        Focused on Quality Assurance and full-stack delivery, backed by structured software testing, development, and cybersecurity training programs.
                     </p>
                 </div>
 
                 <!-- Primary Roles -->
                 <div class="space-y-6">
-                    <!-- Role 1 -->
+                    <!-- Role 1: Palm Infotech -->
                     <article class="reveal-item glass-card rounded-2xl p-5 sm:p-7 border-l-4 border-l-sky-500">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                             <div>
@@ -338,8 +382,8 @@
                         </ul>
                     </article>
 
-                    <!-- Role 2 -->
-                    <article class="reveal-item glass-card rounded-2xl p-5 sm:p-7 border-l-4 border-l-cyan-500">
+                    <!-- Role 2: Freelance -->
+                    <article class="reveal-item glass-card rounded-2xl p-5 sm:p-7 border-l-4 border-l-cyan-500" style="transition-delay: 80ms;">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                             <div>
                                 <h3 class="text-lg sm:text-xl font-bold text-white">Freelance QA & Full-Stack Developer</h3>
@@ -353,54 +397,63 @@
                             <li>Developed custom IoT systems (Solar Greenhouse, Security Drone) requiring hardware-software integration and device reliability testing.</li>
                         </ul>
                     </article>
-
-                    <!-- Role 3 -->
-                    <article class="reveal-item glass-card rounded-2xl p-5 sm:p-7 border-l-4 border-l-indigo-500">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                            <div>
-                                <h3 class="text-lg sm:text-xl font-bold text-white">Software Tester</h3>
-                                <p class="text-xs sm:text-sm font-medium text-indigo-400 mt-0.5">TOPS Technologies Pvt. Ltd</p>
-                            </div>
-                            <span class="self-start text-xs font-mono text-slate-300 bg-slate-900 border border-slate-800 px-3 py-1 rounded-lg">Sep 2022 – Jan 2023</span>
-                        </div>
-                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li>Applied black box, white box, and grey box testing techniques across software modules.</li>
-                            <li>Reported, tracked, and verified defects using <strong class="text-white">JIRA and Bugzilla</strong>.</li>
-                            <li>Worked on Test Planning and strategy scoping to align testing coverage and resource requirements.</li>
-                        </ul>
-                    </article>
                 </div>
 
-                <!-- Supporting Internships -->
+                <!-- Training Programs & Internships -->
                 <div class="reveal-item mt-12 pt-8 border-t border-slate-800/80">
                     <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-5 flex items-center gap-2">
-                        <i class="fa-solid fa-code-branch text-sky-400"></i> Engineering & Security Internships
+                        <i class="fa-solid fa-graduation-cap text-sky-400"></i> Training Programs & Internships
                     </h3>
-                    <div class="grid md:grid-cols-3 gap-4">
-                        <div class="glass-card rounded-xl p-4 sm:p-5">
-                            <span class="text-[11px] font-mono text-rose-400">Jun – Jul 2021</span>
-                            <h4 class="text-sm font-bold text-white mt-1">GPCSSI 2021 Cybersecurity Intern</h4>
-                            <p class="text-xs text-slate-400 mt-0.5">Haryana Police (Dr. Rakshit Tandon)</p>
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <!-- TOPS Technologies Training Program -->
+                        <div class="reveal-item glass-card rounded-xl p-5 border-l-2 border-l-indigo-400">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-mono text-indigo-400">Sep 2022 – Jan 2023 (5 Months)</span>
+                                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">Training Program</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white mt-1.5">Software Testing Training Program</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">TOPS Technologies Pvt. Ltd</p>
                             <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
-                                Network security monitoring with packet sniffers & vulnerability scanners, secure web application best practices, and risk mitigation.
+                                Intensive hands-on training in black box, white box, and grey box testing techniques, Test Planning & strategy scoping, and defect lifecycle tracking using <strong class="text-white">JIRA and Bugzilla</strong>.
                             </p>
                         </div>
 
-                        <div class="glass-card rounded-xl p-4 sm:p-5">
-                            <span class="text-[11px] font-mono text-emerald-400">Jun – Jul 2021</span>
-                            <h4 class="text-sm font-bold text-white mt-1">Summer Intern — Go Language</h4>
+                        <!-- Haryana Police Cybersecurity -->
+                        <div class="reveal-item glass-card rounded-xl p-5 border-l-2 border-l-rose-400" style="transition-delay: 70ms;">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-mono text-rose-400">Jun – Jul 2021 (1 Month)</span>
+                                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20">Internship</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white mt-1.5">GPCSSI 2021 Cybersecurity Intern</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">Haryana Police (Mentored by Dr. Rakshit Tandon)</p>
+                            <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
+                                Network security monitoring with packet sniffers & vulnerability scanners, secure web application best practices, and risk mitigation against malware and phishing.
+                            </p>
+                        </div>
+
+                        <!-- BosLeo Go -->
+                        <div class="reveal-item glass-card rounded-xl p-5 border-l-2 border-l-emerald-400" style="transition-delay: 140ms;">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-mono text-emerald-400">Jun – Jul 2021 (1 Month)</span>
+                                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Summer Internship</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white mt-1.5">Summer Intern — Go Language</h4>
                             <p class="text-xs text-slate-400 mt-0.5">BosLeo</p>
                             <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
                                 Concurrent Go programming, goroutines, standard library network tools, and collaborative Git version control.
                             </p>
                         </div>
 
-                        <div class="glass-card rounded-xl p-4 sm:p-5">
-                            <span class="text-[11px] font-mono text-amber-400">May – Jun 2021</span>
-                            <h4 class="text-sm font-bold text-white mt-1">Trainee Intern — PHP Laravel</h4>
+                        <!-- BrainyBeam PHP Laravel -->
+                        <div class="reveal-item glass-card rounded-xl p-5 border-l-2 border-l-amber-400" style="transition-delay: 210ms;">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-mono text-amber-400">May – Jun 2021</span>
+                                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">Summer Internship</span>
+                            </div>
+                            <h4 class="text-sm sm:text-base font-bold text-white mt-1.5">Trainee Intern — PHP Laravel</h4>
                             <p class="text-xs text-slate-400 mt-0.5">BrainyBeam Technologies Pvt. Ltd.</p>
                             <p class="text-xs text-slate-300 mt-2.5 leading-relaxed">
-                                Built a live Employee Management System in PHP Laravel across requirements gathering, coding, debugging, and deployment.
+                                Built a live Employee Management System in PHP Laravel across requirements gathering, coding, debugging, testing, and deployment.
                             </p>
                         </div>
                     </div>
@@ -466,7 +519,7 @@
                                 <option value="car">Car Rental System</option>
                                 <option value="iot">Smart Greenhouse & Drone</option>
                             </select>
-                            <button type="button" onclick="renderAiCases()" class="bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition-all active:scale-95">
+                            <button type="button" onclick="renderAiCases()" class="btn-shimmer bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition-all active:scale-95">
                                 Generate Scenarios
                             </button>
                         </div>
@@ -761,7 +814,7 @@
                             </div>
                         </div>
 
-                        <button type="button" onclick="runSandboxTest()" class="w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm py-3 rounded-xl transition-all active:scale-98">
+                        <button type="button" onclick="runSandboxTest()" class="btn-shimmer w-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm py-3 rounded-xl transition-all active:scale-98">
                             Run Test Case
                         </button>
                     </div>
@@ -869,7 +922,7 @@
                 </p>
 
                 <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <a href="mailto:kunjd41@gmail.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
+                    <a href="mailto:kunjd41@gmail.com" class="btn-shimmer w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm px-6 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
                         <i class="fa-solid fa-envelope"></i> kunjd41@gmail.com
                     </a>
                     <a href="tel:+917069001861" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 font-semibold text-sm px-6 py-3.5 rounded-xl transition-all hover:-translate-y-0.5">
@@ -907,7 +960,25 @@
             });
         });
 
-        // 2. Scroll Reveal & Animated Metric Counters (with safe fallback)
+        // 2. Top Scroll Progress Bar
+        const scrollProgress = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? Math.min((scrollTop / docHeight) * 100, 100) : 0;
+            scrollProgress.style.width = `${pct}%`;
+        }, { passive: true });
+
+        // 3. Interactive Mouse Spotlight on Cards
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // 4. Whole-Page Scroll Reveal & Metric Counters
         const revealItems = document.querySelectorAll('.reveal-item');
         const animateCounter = (el) => {
             if (el.dataset.animated) return;
@@ -915,7 +986,7 @@
             const target = Number(el.dataset.target);
             const prefix = el.dataset.prefix || '';
             const suffix = el.dataset.suffix || '';
-            const duration = 900;
+            const duration = 950;
             const start = performance.now();
 
             const tick = (now) => {
@@ -935,26 +1006,24 @@
                         entry.target.classList.add('is-visible');
                         const counter = entry.target.querySelector('.count-up');
                         if (counter) animateCounter(counter);
-                        observer.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+            }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
 
             revealItems.forEach(item => observer.observe(item));
-            // Failsafe: ensure all items become visible even if not scrolled
-            setTimeout(() => revealItems.forEach(item => item.classList.add('is-visible')), 2500);
+            setTimeout(() => revealItems.forEach(item => item.classList.add('is-visible')), 3000);
         } else {
             revealItems.forEach(item => item.classList.add('is-visible'));
         }
 
-        // 3. Hero Terminal
+        // 5. Hero Terminal
         const termInput = document.getElementById('term-input');
         const termOutput = document.getElementById('term-output');
         const termResponses = {
             help: 'Commands: qa | dev | ai | cert | contact | clear',
-            qa: 'QA & TESTING: 98% Defect Detection | -20% Resolution Time\nMethods: Black/White/Grey Box, Smoke, Regression, STLC\nTools: JIRA, ClickUp, Bugzilla',
+            qa: 'QA & TESTING: 98% Defect Detection | -20% Resolution Time\nMethods: Black/White/Grey Box, Smoke, Regression, STLC\nTraining: TOPS Technologies (5-Month Program) | Tools: JIRA, ClickUp, Bugzilla',
             dev: 'ENGINEERING: PHP/Laravel, JS, HTML/CSS, Go (BosLeo), Cybersecurity (Haryana Police GPCSSI), IoT Systems',
-            ai: 'AI AUTOMATION: LLM Test Case Synthesis, Automated Bug Triage, Smart Regression Checks',
+            ai: 'AI AUTOMATION: LLM Test Case Synthesis, Automated Issue Triage, Smart Regression Checks',
             cert: 'NSDC Certified Software Tester — Credential ID: CAN_19703506',
             contact: 'Email: kunjd41@gmail.com | Phone: +91 7069001861 | Valsad, Gujarat'
         };
@@ -976,7 +1045,7 @@
             }
         });
 
-        // 4. Interactive QA Sandbox
+        // 6. Interactive QA Sandbox
         function applyQaPreset(couponVal, qtyVal) {
             document.getElementById('qa-coupon').value = couponVal;
             document.getElementById('qa-qty').value = qtyVal;
@@ -1034,7 +1103,7 @@
             logs.scrollTop = logs.scrollHeight;
         }
 
-        // 5. AI Scenario Synthesizer
+        // 7. AI Scenario Synthesizer
         const aiSuites = {
             ems: [
                 { id: 'TC-01', tag: 'Security', title: 'SQLi & CSRF Login Guard', desc: "Inject `' OR 1=1--` into Laravel login endpoint and assert 422 rejection." },
@@ -1069,7 +1138,7 @@
         }
         renderAiCases();
 
-        // 6. Project Category Filter
+        // 8. Project Category Filter
         function filterProjects(category, btn) {
             document.querySelectorAll('.proj-filter').forEach(b => {
                 b.className = 'proj-filter px-3.5 py-1.5 rounded-lg text-xs font-mono bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all';
@@ -1081,7 +1150,7 @@
                 const cats = card.getAttribute('data-cat').split(' ');
                 if (category === 'all' || cats.includes(category)) {
                     card.classList.remove('hidden', 'card-pop');
-                    void card.offsetWidth; // trigger reflow for smooth re-animation
+                    void card.offsetWidth;
                     card.style.animationDelay = `${visibleIndex * 60}ms`;
                     card.classList.add('card-pop');
                     visibleIndex++;
