@@ -21,6 +21,10 @@
                 radial-gradient(at 100% 0%, rgba(79, 70, 229, 0.25) 0px, transparent 50%),
                 radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
         }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .tab-content { display: none; }
         .tab-content.active { display: grid; animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         
@@ -62,18 +66,18 @@
                     <a href="#contact" class="text-slate-400 hover:text-white transition-colors">Contact</a>
                 </div>
                 <div class="md:hidden">
-                    <button id="mobile-menu-btn" class="text-slate-400 hover:text-white focus:outline-none text-xl"><i class="fa-solid fa-bars-staggered"></i></button>
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="text-slate-400 hover:text-white focus:outline-none text-xl"><i class="fa-solid fa-bars-staggered"></i></button>
                 </div>
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden bg-slate-950/95 border border-slate-800 rounded-xl mt-2 mx-2 p-4 space-y-3 shadow-2xl backdrop-blur-xl">
-            <a href="#home" class="block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Home</a>
-            <a href="#about" class="block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">About</a>
-            <a href="#skills" class="block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Skills</a>
-            <a href="#experience" class="block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Experience</a>
-            <a href="#projects" class="block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Projects</a>
-            <a href="#qa-lab" class="block text-blue-400 hover:text-blue-300 py-1 text-sm font-bold">QA Lab</a>
-            <a href="#contact" class="block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Contact</a>
+            <a href="#home" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Home</a>
+            <a href="#about" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">About</a>
+            <a href="#skills" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Skills</a>
+            <a href="#experience" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Experience</a>
+            <a href="#projects" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Projects</a>
+            <a href="#qa-lab" class="mobile-link block text-blue-400 hover:text-blue-300 py-1 text-sm font-bold">QA Lab</a>
+            <a href="#contact" class="mobile-link block text-slate-300 hover:text-blue-400 py-1 text-sm font-medium">Contact</a>
         </div>
     </nav>
 
@@ -95,13 +99,13 @@
                     <a href="#qa-lab" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3 rounded-xl font-bold shadow-xl shadow-blue-900/30 transition-all transform hover:-translate-y-1 text-sm">
                         Enter Interactive QA Lab <i class="fa-solid fa-flask-vial ml-2"></i>
                     </a>
-                    <a href="#experience" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800/80 px-6 py-3 rounded-xl font-bold transition-all text-sm">
+                    <a href="#projects" class="bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800/80 px-6 py-3 rounded-xl font-bold transition-all text-sm">
                         View Projects
                     </a>
                 </div>
                 <div class="flex justify-center lg:justify-start space-x-6 pt-6 text-xl text-slate-500">
-                    <a href="mailto:kunjd41@gmail.com" class="hover:text-blue-400 transition-colors"><i class="fa-solid fa-envelope"></i></a>
-                    <a href="https://linkedin.com/in/KunjDesai" target="_blank" class="hover:text-blue-400 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="mailto:kunjd41@gmail.com" class="hover:text-blue-400 transition-colors" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                    <a href="https://linkedin.com/in/KunjDesai" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400 transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
                     <span class="text-xs font-mono self-center text-slate-500 bg-slate-900 border border-slate-800 px-3 py-1 rounded-full"><i class="fa-solid fa-terminal mr-2 text-blue-500"></i> Valsad, GJ, IN</span>
                 </div>
             </div>
@@ -128,10 +132,10 @@
                             <p><span class="text-blue-400">LOCATION:</span> Valsad, Gujarat, India</p>
                             <p><span class="text-blue-400">CERT:</span> NSDC Certified Software Tester (ID: CAN_19703506)</p>
                         </div>
-                        <div id="terminal-output" class="text-slate-400 whitespace-pre-line text-xs font-semibold bg-slate-950/20 px-1">Type 'help' or 'skills' or 'clear' below to query data parameters.</div>
+                        <div id="terminal-output" class="text-slate-400 whitespace-pre-line text-xs font-semibold bg-slate-950/20 p-2 rounded">Type 'help', 'skills', 'cert', or 'clear' below to query data parameters.</div>
                         <div class="flex items-center pt-2 border-t border-slate-800/50">
                             <span class="text-indigo-400 mr-2">guest@kunj_portfolio:~$</span>
-                            <input type="text" id="terminal-input" class="bg-transparent text-emerald-400 focus:outline-none flex-1 font-mono text-xs md:text-sm" placeholder="..." autocomplete="off">
+                            <input type="text" id="terminal-input" class="bg-transparent text-emerald-400 focus:outline-none flex-1 font-mono text-xs md:text-sm" placeholder="Type command and press Enter..." autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -140,11 +144,28 @@
         </div>
     </section>
 
+    <section id="about" class="py-24 relative z-10 reveal">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-12">
+                <h2 class="heading-font text-3xl font-extrabold text-white tracking-tight">About Me</h2>
+                <span class="inline-block w-12 h-1 bg-blue-500 mt-3 rounded"></span>
+            </div>
+            <div class="bg-slate-900/40 border border-slate-800/80 rounded-3xl p-8 md:p-10 text-slate-300 leading-relaxed space-y-4">
+                <p>
+                    As a Computer Engineer and NSDC-certified Software Tester, I bridge the gap between resilient backend development and adversarial quality assurance. My focus lies in catching edge-case vulnerabilities early in the SDLC before they reach production.
+                </p>
+                <p class="text-slate-400 text-sm">
+                    Whether architecting full-stack PHP/Laravel web applications, validating IoT sensor arrays, or executing structured STLC regression suites in JIRA and ClickUp, I approach every system with an attacker's curiosity and an engineer's discipline.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <section id="qa-lab" class="py-24 bg-slate-900/30 border-y border-slate-800/80 relative z-10 reveal">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-xl mx-auto mb-16">
                 <h2 class="heading-font text-3xl font-extrabold text-white tracking-tight">Interactive QA Laboratory</h2>
-                <p class="text-xs text-slate-500 mt-2">Test my verification intelligence: I deployed an intentionally "buggy" checkout algorithm form script below. Interact with the system options to isolate vulnerabilities!</p>
+                <p class="text-xs text-slate-500 mt-2">Test my verification intelligence: I deployed an intentionally "buggy" checkout algorithm form script below. Try negative quantities, zero values, or injection strings to isolate vulnerabilities!</p>
                 <span class="inline-block w-12 h-1 bg-blue-500 mt-3 rounded"></span>
             </div>
 
@@ -152,30 +173,30 @@
                 <div class="md:col-span-5 space-y-4">
                     <h3 class="font-bold text-sm text-slate-300 uppercase tracking-wider"><i class="fa-solid fa-sliders text-blue-500 mr-2"></i>Testing Parameters</h3>
                     <div>
-                        <label class="block text-[11px] font-mono text-slate-500 mb-1">Coupon Test Case Entry</label>
-                        <input type="text" id="qa-coupon" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-blue-500" placeholder="e.g. DISCOUNT50">
+                        <label for="qa-coupon" class="block text-[11px] font-mono text-slate-500 mb-1">Coupon Test Case Entry</label>
+                        <input type="text" id="qa-coupon" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-blue-500" placeholder="e.g. DISCOUNT50 or ' OR 1=1--">
                     </div>
                     <div>
-                        <label class="block text-[11px] font-mono text-slate-500 mb-1">Quantity Request Payload</label>
+                        <label for="qa-qty" class="block text-[11px] font-mono text-slate-500 mb-1">Quantity Request Payload</label>
                         <input type="number" id="qa-qty" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-blue-500" value="1">
                     </div>
-                    <button onclick="runSandboxTest()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-2.5 rounded-xl uppercase tracking-wider transition-all shadow-lg">Execute Transaction Test</button>
+                    <button type="button" onclick="runSandboxTest()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-2.5 rounded-xl uppercase tracking-wider transition-all shadow-lg">Execute Transaction Test</button>
                 </div>
                 
                 <div class="md:col-span-7 bg-slate-950 rounded-2xl border border-slate-800 p-5 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
                             <span class="text-xs font-mono text-slate-400 font-bold"><i class="fa-solid fa-bug text-rose-500 mr-2"></i>STLC Sandbox Output Stream</span>
-                            <span class="text-[10px] px-2 py-0.5 bg-slate-900 rounded border border-slate-800 font-mono text-slate-500">Status: Listening</span>
+                            <span id="qa-status-badge" class="text-[10px] px-2 py-0.5 bg-slate-900 rounded border border-slate-800 font-mono text-slate-500">Status: Listening</span>
                         </div>
                         <div id="qa-log-box" class="font-mono text-xs space-y-1.5 text-slate-400 overflow-y-auto max-h-[160px]">
-                            <p class="text-slate-600">&gt; Initialize environment registers...</p>
-                            <p class="text-slate-600">&gt; Awaiting standard test case execution deployment metrics.</p>
+                            <p class="text-slate-600">> Initialize environment registers...</p>
+                            <p class="text-slate-600">> Awaiting standard test case execution deployment metrics.</p>
                         </div>
                     </div>
                     <div id="qa-bug-alert" class="hidden mt-4 p-3 bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs rounded-xl flex items-center space-x-2">
                         <i class="fa-solid fa-triangle-exclamation animate-bounce"></i>
-                        <span><strong>Vulnerability Caught!</strong> Zero validation script handling discovered on custom negative payloads!</span>
+                        <span id="qa-bug-text"><strong>Vulnerability Caught!</strong> Unhandled edge-case payload detected!</span>
                     </div>
                 </div>
             </div>
@@ -246,8 +267,184 @@
             </div>
 
             <div class="relative border-l border-slate-800/80 ml-4 md:ml-32">
-                
                 <div class="mb-14 relative pl-8 group">
                     <div class="absolute w-3 h-3 bg-blue-500 rounded-full -left-[6px] top-2 ring-4 ring-slate-950 group-hover:scale-125 transition-transform"></div>
                     <div class="absolute left-[-150px] top-1 hidden md:block text-right w-28">
-                        <span class="text-xs font-mono font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md
+                        <span class="text-xs font-mono font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md">2024 – Present</span>
+                    </div>
+                    <div class="bg-slate-900/40 border border-slate-800/80 p-6 rounded-2xl glow-card transition-all">
+                        <span class="md:hidden inline-block text-xs font-mono font-bold text-blue-400 bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 rounded-md mb-2">2024 – Present</span>
+                        <h3 class="text-lg font-bold text-white">QA & Web Systems Engineer</h3>
+                        <p class="text-xs font-mono text-slate-400 mt-1">End-to-End SDLC/STLC Verification & Backend Engineering</p>
+                        <ul class="mt-4 space-y-2 text-sm text-slate-300 list-disc list-inside">
+                            <li>Designed and executed comprehensive functional, regression, and boundary test suites.</li>
+                            <li>Tracked, reproduced, and verified bug lifecycles across JIRA and ClickUp workflows.</li>
+                            <li>Built and hardened PHP/Laravel backend endpoints against invalid payload states.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 bg-slate-900/30 border-y border-slate-800/80 relative z-10 reveal">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-16">
+                <h2 class="heading-font text-3xl font-extrabold text-white tracking-tight">Featured Engineering</h2>
+                <span class="inline-block w-12 h-1 bg-indigo-500 mt-3 rounded"></span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl glow-card transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono text-blue-400 bg-blue-500/10 px-2.5 py-1 rounded">Full-Stack & QA</span>
+                            <i class="fa-solid fa-server text-slate-500"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">Enterprise Web Microservices</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Architected modular PHP/Laravel web services with automated input sanitization, role-based access control, and full STLC test coverage.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
+                        <span class="bg-slate-950 px-2 py-1 rounded">PHP / Laravel</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded">MySQL</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded">JIRA</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/60 border border-slate-800 p-6 rounded-2xl glow-card transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded">IoT & Hardware QA</span>
+                            <i class="fa-solid fa-microchip text-slate-500"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-white mb-2">IoT Sensor Telemetry & Verification</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Mapped multi-sensor hardware arrays and engineered fault-tolerant verification routines to validate real-time telemetry integrity.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex flex-wrap gap-2 text-[11px] font-mono text-slate-400">
+                        <span class="bg-slate-950 px-2 py-1 rounded">Embedded C/C++</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded">Sensor Arrays</span>
+                        <span class="bg-slate-950 px-2 py-1 rounded">Hardware QA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 relative z-10 reveal">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="heading-font text-3xl font-extrabold text-white tracking-tight">Initialize Connection</h2>
+            <p class="text-sm text-slate-400 mt-3 max-w-lg mx-auto">
+                Looking for a detail-obsessed QA Engineer or Backend Developer? Reach out directly via email or LinkedIn.
+            </p>
+            <div class="mt-8 flex flex-wrap justify-center gap-4">
+                <a href="mailto:kunjd41@gmail.com" class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg transition-all">
+                    <i class="fa-solid fa-envelope mr-2"></i> kunjd41@gmail.com
+                </a>
+                <a href="https://linkedin.com/in/KunjDesai" target="_blank" rel="noopener noreferrer" class="bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-800 px-6 py-3 rounded-xl font-bold text-sm transition-all">
+                    <i class="fa-brands fa-linkedin mr-2 text-blue-400"></i> LinkedIn Profile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-800/80 py-8 text-center text-xs font-mono text-slate-500 relative z-10">
+        <p>© 2026 Kunj Desai. Engineered & Verified.</p>
+    </footer>
+
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. Scroll Reveal Observer
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 3. Interactive Hero Terminal
+        const terminalInput = document.getElementById('terminal-input');
+        const terminalOutput = document.getElementById('terminal-output');
+        const commands = {
+            help: 'Available commands:\n• skills  - List core QA & dev stack\n• cert    - Display NSDC certification ID\n• contact - Show direct contact info\n• clear   - Reset terminal output',
+            skills: '[QA] Manual Testing, STLC, JIRA, ClickUp\n[DEV] PHP, Laravel, JavaScript, MySQL\n[IOT] Sensor Mapping & Hardware Verification',
+            cert: 'NSDC Certified Software Tester | Credential ID: CAN_19703506',
+            contact: 'Email: kunjd41@gmail.com | LinkedIn: linkedin.com/in/KunjDesai | Valsad, GJ, IN'
+        };
+
+        terminalInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const cmd = terminalInput.value.trim().toLowerCase();
+                terminalInput.value = '';
+                if (!cmd) return;
+
+                if (cmd === 'clear') {
+                    terminalOutput.textContent = "Type 'help', 'skills', 'cert', or 'clear' below to query data parameters.";
+                    return;
+                }
+
+                terminalOutput.textContent = commands[cmd] || `Command not found: '${cmd}'. Type 'help' for available commands.`;
+            }
+        });
+
+        // 4. Interactive QA Sandbox
+        function runSandboxTest() {
+            const coupon = document.getElementById('qa-coupon').value.trim();
+            const qtyRaw = document.getElementById('qa-qty').value;
+            const qty = Number(qtyRaw);
+            const logBox = document.getElementById('qa-log-box');
+            const bugAlert = document.getElementById('qa-bug-alert');
+            const bugText = document.getElementById('qa-bug-text');
+            const statusBadge = document.getElementById('qa-status-badge');
+
+            const unitPrice = 100;
+            let bugReason = null;
+
+            if (qtyRaw === '' || Number.isNaN(qty)) {
+                bugReason = 'Null/NaN quantity payload accepted without type guard!';
+            } else if (qty <= 0) {
+                bugReason = `Zero/negative quantity (${qty}) resulted in an invalid total of $${qty * unitPrice}!`;
+            } else if (/['";<>]|--|\b(OR|SELECT|DROP|SCRIPT)\b/i.test(coupon)) {
+                bugReason = 'Unsanitized special characters/injection pattern accepted in coupon field!';
+            } else if (qty > 9999) {
+                bugReason = `Unbounded integer overflow risk on quantity (${qty})!`;
+            }
+
+            const entry = document.createElement('p');
+            if (bugReason) {
+                entry.className = 'text-rose-400';
+                entry.textContent = `> [FAIL] Payload { qty: "${qtyRaw}", coupon: "${coupon || 'NONE'}" } -> ${bugReason}`;
+                bugText.innerHTML = `<strong>Vulnerability Caught!</strong> ${bugReason}`;
+                bugAlert.classList.remove('hidden');
+                statusBadge.textContent = 'Status: Bug Isolated';
+                statusBadge.className = 'text-[10px] px-2 py-0.5 bg-rose-500/10 rounded border border-rose-500/30 font-mono text-rose-400';
+            } else {
+                const discount = coupon.toUpperCase() === 'DISCOUNT50' ? 0.5 : 1;
+                const total = (qty * unitPrice * discount).toFixed(2);
+                entry.className = 'text-emerald-400';
+                entry.textContent = `> [PASS] Validated order: ${qty} unit(s) | Coupon: ${coupon || 'NONE'} | Total: $${total}`;
+                bugAlert.classList.add('hidden');
+                statusBadge.textContent = 'Status: Passed';
+                statusBadge.className = 'text-[10px] px-2 py-0.5 bg-emerald-500/10 rounded border border-emerald-500/30 font-mono text-emerald-400';
+            }
+
+            logBox.appendChild(entry);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
